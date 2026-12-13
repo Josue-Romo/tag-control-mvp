@@ -1,12 +1,14 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
   Bot,
   CheckCircle2,
   Cpu,
   FileSearch,
+  FlaskConical,
   Lightbulb,
   RefreshCw,
+  RotateCcw,
   ShieldAlert,
   Sparkles,
   TrendingUp,
@@ -14,6 +16,7 @@ import {
 } from 'lucide-react';
 import {
   analyzeSpendingPattern,
+  buildDemoWeekTrips,
   reconcileInvoiceText,
   SAMPLE_INVOICE_TEXT,
 } from '../services/aiCopilot';
@@ -54,6 +57,7 @@ const AUDIT_ITEM_BADGES = {
 
 export default function AiCopilotModal({ trips, config, onClose }) {
   const [activeTab, setActiveTab] = useState('diagnostico');
+  const [usingDemoWeek, setUsingDemoWeek] = useState(false);
   const [analysis, setAnalysis] = useState(null);
   const [analyzing, setAnalyzing] = useState(true);
 
@@ -61,11 +65,14 @@ export default function AiCopilotModal({ trips, config, onClose }) {
   const [auditResult, setAuditResult] = useState(null);
   const [auditing, setAuditing] = useState(false);
 
-  const runAnalysis = async () => {
+  const demoWeekTrips = useMemo(() => buildDemoWeekTrips(), []);
+  const effectiveTrips = usingDemoWeek ? demoWeekTrips : trips;
+
+  const runAnalysis = async (sourceTrips = effectiveTrips) => {
     setAnalyzing(true);
     try {
       const result = await analyzeSpendingPattern({
-        trips,
+        trips: sourceTrips,
         monthlyBudget: config.monthlyBudget,
         profile: config.profile,
       });
@@ -76,9 +83,9 @@ export default function AiCopilotModal({ trips, config, onClose }) {
   };
 
   useEffect(() => {
-    void runAnalysis();
+    void runAnalysis(effectiveTrips);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [trips, config.monthlyBudget, config.profile]);
+  }, [usingDemoWeek, trips, config.monthlyBudget, config.profile]);
 
   const handleLoadSample = async () => {
     setInvoiceText(SAMPLE_INVOICE_TEXT);
@@ -86,7 +93,7 @@ export default function AiCopilotModal({ trips, config, onClose }) {
     try {
       const result = await reconcileInvoiceText({
         invoiceText: SAMPLE_INVOICE_TEXT,
-        trips,
+        trips: effectiveTrips,
       });
       setAuditResult(result);
     } finally {
@@ -101,7 +108,7 @@ export default function AiCopilotModal({ trips, config, onClose }) {
     try {
       const result = await reconcileInvoiceText({
         invoiceText,
-        trips,
+        trips: effectiveTrips,
       });
       setAuditResult(result);
     } finally {
@@ -195,6 +202,49 @@ export default function AiCopilotModal({ trips, config, onClose }) {
               </div>
             ) : (
               <>
+                {/* Demo week quick toggle banner */}
+                {usingDemoWeek ? (
+                  <div className="rounded-2xl bg-amber-50/90 border border-amber-200 px-3.5 py-2.5 flex items-center justify-between gap-2">
+                    <div className="min-w-0">
+                      <p className="text-[11px] font-bold text-amber-900 leading-tight">
+                        Vista previa · Semana de ejemplo (6 viajes)
+                      </p>
+                      <p className="text-[10px] text-amber-800/90 truncate mt-0.5">
+                        4 Costanera Norte (08:30) + 2 Ruta 68 (viernes 18:30)
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setUsingDemoWeek(false)}
+                      className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-white hover:bg-amber-100/70 border border-amber-300/80 text-amber-900 text-[10.5px] font-bold transition cursor-pointer"
+                    >
+                      <RotateCcw className="w-3 h-3" />
+                      Restaurar mis viajes reales
+                    </button>
+                  </div>
+                ) : (
+                  <div className="rounded-2xl bg-white border border-dashed border-slate-300 px-3.5 py-2.5 flex items-center justify-between gap-2">
+                    <div className="min-w-0">
+                      <p className="text-[11px] font-semibold text-slate-700 leading-tight">
+                        {trips.length < 3
+                          ? '¿Quieres ver cómo proyecta la IA con una semana real?'
+                          : 'Modo presentación / demo'}
+                      </p>
+                      <p className="text-[10px] text-slate-400 truncate mt-0.5">
+                        No altera tus viajes reales ni envía métricas
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setUsingDemoWeek(true)}
+                      className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-[10.5px] font-bold transition cursor-pointer"
+                    >
+                      <FlaskConical className="w-3 h-3 text-[#1E7E53]" />
+                      Cargar semana de ejemplo (Demo)
+                    </button>
+                  </div>
+                )}
+
                 {/* Smart weighted month-end projection card */}
                 <section className="bg-white rounded-2xl p-4 shadow-2xs ring-1 ring-slate-900/5 space-y-3">
                   <div className="flex items-center justify-between gap-2">
@@ -294,7 +344,7 @@ export default function AiCopilotModal({ trips, config, onClose }) {
                     </span>
                     <button
                       type="button"
-                      onClick={runAnalysis}
+                      onClick={() => runAnalysis(effectiveTrips)}
                       className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#1E7E53] hover:text-[#15803D] cursor-pointer"
                     >
                       <RefreshCw className="w-3 h-3" />

@@ -9,6 +9,82 @@ export const SAMPLE_INVOICE_TEXT = `10/12/2026 08:18 | Costanera Norte | P3 Puen
 10/12/2026 08:34 | Costanera Norte | P9 Américo Vespucio Poniente – Ruta 68 (Hora Punta) | $1.030
 10/12/2026 08:47 | Ruta 68 | Troncal Lo Prado Free Flow (Tarifa Punta) | $4.000`;
 
+/**
+ * Generates a realistic 6-trip Santiago week (tagged isDemo: true) strictly for
+ * local AI Copilot preview without mutating real history or firing analytics.
+ * - 4 trips on Costanera Norte (Mon-Thu ~08:30, Saturación / Punta)
+ * - 2 trips on Ruta 68 (Fri 18:30, Punta: Troncal Lo Prado + Troncal Zapata)
+ */
+export function buildDemoWeekTrips(now = new Date()) {
+  const year = now.getFullYear();
+  const month = now.getMonth();
+  const today = now.getDate();
+
+  const cnRoute = porticosData.rutas.find((r) => r.id === 'costanera-norte-op');
+  const r68Op = porticosData.rutas.find((r) => r.id === 'ruta-68-op');
+  const r68Po = porticosData.rutas.find((r) => r.id === 'ruta-68-po');
+
+  const cnPorticos = (cnRoute?.porticos || []).filter((p) =>
+    ['P2.2', 'P3', 'P5', 'P6.2'].includes(p.codigo)
+  );
+  const r68OpTroncales = (r68Op?.porticos || []).filter((p) =>
+    ['T-LP', 'T-ZAP'].includes(p.codigo)
+  );
+  const r68PoTroncales = (r68Po?.porticos || []).filter((p) =>
+    ['T-ZAP', 'T-LP'].includes(p.codigo)
+  );
+
+  // Pick recent calendar days inside the current month for Mon-Fri cadence
+  const makeDate = (daysAgo, hour, minute) => {
+    const day = Math.max(1, today - daysAgo);
+    return new Date(year, month, day, hour, minute);
+  };
+
+  const makeTrip = (id, route, porticos, horario, startDate) => {
+    let cursor = new Date(startDate);
+    let totalCost = 0;
+    let totalDistanceKm = 0;
+    let durationMin = 0;
+
+    const crossings = porticos.map((p) => {
+      const costo = p.tarifas?.[horario] || 0;
+      totalCost += costo;
+      totalDistanceKm += p.distanciaKm || 0;
+      durationMin += p.duracionMin || 4;
+      cursor = new Date(cursor.getTime() + (p.duracionMin || 4) * 60000);
+      return {
+        ...p,
+        costo,
+        crossedAt: cursor.toISOString(),
+      };
+    });
+
+    return {
+      id,
+      isDemo: true,
+      routeId: route?.id || 'demo-route',
+      routeName: route?.nombre || 'Autopista Santiago',
+      horario,
+      mode: 'gps',
+      startedAt: startDate.toISOString(),
+      endedAt: cursor.toISOString(),
+      totalCost,
+      totalDistanceKm: Number(totalDistanceKm.toFixed(1)),
+      durationMin,
+      porticos: crossings,
+    };
+  };
+
+  return [
+    makeTrip('demo-cn-mon', cnRoute, cnPorticos, 'saturacion', makeDate(5, 8, 25)),
+    makeTrip('demo-cn-tue', cnRoute, cnPorticos, 'saturacion', makeDate(4, 8, 30)),
+    makeTrip('demo-cn-wed', cnRoute, cnPorticos, 'punta', makeDate(3, 8, 28)),
+    makeTrip('demo-cn-thu', cnRoute, cnPorticos, 'punta', makeDate(2, 8, 32)),
+    makeTrip('demo-r68-fri-out', r68Op, r68OpTroncales, 'punta', makeDate(1, 18, 30)),
+    makeTrip('demo-r68-fri-back', r68Po, r68PoTroncales, 'punta', makeDate(1, 20, 5)),
+  ];
+}
+
 function estimateTokens(inputObj, outputObj) {
   const inputChars =
     typeof inputObj === 'string' ? inputObj.length : JSON.stringify(inputObj).length;
@@ -255,7 +331,7 @@ export async function analyzeSpendingPattern({
       insights.push(
         `El ${peakSharePct}% de tu gasto (${formatCLP(
           peakCombinedSpent
-        )}) ocurre en Hora Punta o Saturación. Mover la mitad de esos cruces a Fuera de Punta te ahorraría cerca de ${formatCLP(
+        )}) ocurre en Hora Punta o Saturación. Adelantar tu salida 20 minutos para salir de bloque punta te ahorraría cerca de ${formatCLP(
           Math.max(peakPotentialSavings, monthlySavingsEstimate)
         )} al mes.`
       );

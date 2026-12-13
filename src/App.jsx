@@ -21,9 +21,10 @@ import HistoryScreen from './components/HistoryScreen';
 
 const AUTO_GPS_ROUTE = {
   id: 'auto-gps-santiago',
-  nombre: 'Seguimiento automático · Red Santiago',
-  nombreCorto: 'Red Santiago (GPS)',
-  descripcion: 'Vespucio Norte · Costanera Norte · Autopista Central · Vespucio Sur · Ruta 68',
+  nombre: 'Seguimiento automático · Red RM Completa',
+  nombreCorto: 'Red RM (GPS)',
+  descripcion:
+    'Vespucio Norte · Costanera Norte · Central · Vespucio Sur · Ruta 68 · AVO I · Nororiente · Ruta 78',
   porticos: porticosData.rutas.flatMap((r) => r.porticos),
 };
 

@@ -2,10 +2,10 @@
   "metadata": {
     "ciudad": "Santiago de Chile",
     "moneda": "CLP",
-    "versionTarifas": "Oficial 2026 (Categoría 1 y 4 · Red Completa Ambos Sentidos)",
+    "versionTarifas": "Oficial y Referencial 2026 (Categoría 1 y 4 · Cobertura Completa RM)",
     "radioDeteccionMetros": 120,
     "toleranciaRumboGrados": 75,
-    "totalPorticos": 104
+    "totalPorticos": 134
   },
   "horarios": [
     {
@@ -2007,6 +2007,612 @@
           "duracionMin": 4,
           "tarifas": {
             "fuera_punta": 1100,
+            "punta": 1100,
+            "saturacion": 1100
+          }
+        }
+      ]
+    },
+    {
+      "id": "avo1-ns",
+      "nombre": "AVO I · Norte – Sur (El Salto → Príncipe de Gales)",
+      "nombreCorto": "AVO I (N→S)",
+      "descripcion": "El Salto · La Pirámide · Kennedy · Bilbao · Príncipe de Gales",
+      "concesionarias": "Américo Vespucio Oriente (AVO I)",
+      "distanciaTotalKm": 9.1,
+      "duracionEstimadaMin": 11,
+      "porticos": [
+        {
+          "id": "avo1-p201",
+          "codigo": "P201",
+          "nombre": "Pórtico El Salto – La Pirámide",
+          "autopista": "AVO I · Américo Vespucio Oriente",
+          "sentido": "Sentido Norte – Sur",
+          "lat": -33.3964481,
+          "lng": -70.6198001,
+          "heading": 109,
+          "osmNodeId": 6876949534,
+          "distanciaKm": 1.8,
+          "duracionMin": 2,
+          "tarifas": {
+            "fuera_punta": 680,
+            "punta": 1360,
+            "saturacion": 2040
+          }
+        },
+        {
+          "id": "avo1-p205",
+          "codigo": "P205",
+          "nombre": "Pórtico La Pirámide – Vitacura",
+          "autopista": "AVO I · Américo Vespucio Oriente",
+          "sentido": "Sentido Norte – Sur",
+          "lat": -33.4002342,
+          "lng": -70.5875491,
+          "heading": 168,
+          "osmNodeId": 7857987382,
+          "distanciaKm": 2.1,
+          "duracionMin": 3,
+          "tarifas": {
+            "fuera_punta": 680,
+            "punta": 1360,
+            "saturacion": 2040
+          }
+        },
+        {
+          "id": "avo1-p207",
+          "codigo": "P207",
+          "nombre": "Pórtico Kennedy – Los Leones",
+          "autopista": "AVO I · Américo Vespucio Oriente",
+          "sentido": "Sentido Norte – Sur",
+          "lat": -33.4050356,
+          "lng": -70.5863334,
+          "heading": 179,
+          "osmNodeId": 9193389152,
+          "distanciaKm": 1.6,
+          "duracionMin": 2,
+          "tarifas": {
+            "fuera_punta": 680,
+            "punta": 1360,
+            "saturacion": 2040
+          }
+        },
+        {
+          "id": "avo1-p209",
+          "codigo": "P209",
+          "nombre": "Pórtico Bilbao – Tobalaba",
+          "autopista": "AVO I · Américo Vespucio Oriente",
+          "sentido": "Sentido Norte – Sur",
+          "lat": -33.4244301,
+          "lng": -70.5784158,
+          "heading": 138,
+          "osmNodeId": 7858008992,
+          "distanciaKm": 2.2,
+          "duracionMin": 2,
+          "tarifas": {
+            "fuera_punta": 680,
+            "punta": 1360,
+            "saturacion": 2040
+          }
+        },
+        {
+          "id": "avo1-p211",
+          "codigo": "P211",
+          "nombre": "Pórtico Príncipe de Gales – Simón Bolívar",
+          "autopista": "AVO I · Américo Vespucio Oriente",
+          "sentido": "Sentido Norte – Sur",
+          "lat": -33.4325433,
+          "lng": -70.5744918,
+          "heading": 173,
+          "osmNodeId": 9193205577,
+          "distanciaKm": 1.4,
+          "duracionMin": 2,
+          "tarifas": {
+            "fuera_punta": 680,
+            "punta": 1360,
+            "saturacion": 2040
+          }
+        }
+      ]
+    },
+    {
+      "id": "avo1-sn",
+      "nombre": "AVO I · Sur – Norte (Príncipe de Gales → El Salto)",
+      "nombreCorto": "AVO I (S→N)",
+      "descripcion": "Príncipe de Gales · Bilbao · Kennedy · La Pirámide · El Salto",
+      "concesionarias": "Américo Vespucio Oriente (AVO I)",
+      "distanciaTotalKm": 9.1,
+      "duracionEstimadaMin": 11,
+      "porticos": [
+        {
+          "id": "avo1-p101",
+          "codigo": "P101",
+          "nombre": "Pórtico Príncipe de Gales – Simón Bolívar",
+          "autopista": "AVO I · Américo Vespucio Oriente",
+          "sentido": "Sentido Sur – Norte",
+          "lat": -33.4301386,
+          "lng": -70.5747034,
+          "heading": 353,
+          "osmNodeId": 7857987358,
+          "distanciaKm": 1.4,
+          "duracionMin": 2,
+          "tarifas": {
+            "fuera_punta": 680,
+            "punta": 1360,
+            "saturacion": 2040
+          }
+        },
+        {
+          "id": "avo1-p102",
+          "codigo": "P102",
+          "nombre": "Pórtico Bilbao – Tobalaba",
+          "autopista": "AVO I · Américo Vespucio Oriente",
+          "sentido": "Sentido Sur – Norte",
+          "lat": -33.4204151,
+          "lng": -70.5814201,
+          "heading": 328,
+          "osmNodeId": 7857987369,
+          "distanciaKm": 2.2,
+          "duracionMin": 2,
+          "tarifas": {
+            "fuera_punta": 680,
+            "punta": 1360,
+            "saturacion": 2040
+          }
+        },
+        {
+          "id": "avo1-p104",
+          "codigo": "P104",
+          "nombre": "Pórtico Kennedy – Los Leones",
+          "autopista": "AVO I · Américo Vespucio Oriente",
+          "sentido": "Sentido Sur – Norte",
+          "lat": -33.4094018,
+          "lng": -70.5869709,
+          "heading": 339,
+          "osmNodeId": 7858008986,
+          "distanciaKm": 1.6,
+          "duracionMin": 2,
+          "tarifas": {
+            "fuera_punta": 680,
+            "punta": 1360,
+            "saturacion": 2040
+          }
+        },
+        {
+          "id": "avo1-p108",
+          "codigo": "P108",
+          "nombre": "Pórtico La Pirámide – Vitacura",
+          "autopista": "AVO I · Américo Vespucio Oriente",
+          "sentido": "Sentido Sur – Norte",
+          "lat": -33.3966044,
+          "lng": -70.5887555,
+          "heading": 333,
+          "osmNodeId": 7857987371,
+          "distanciaKm": 2.1,
+          "duracionMin": 3,
+          "tarifas": {
+            "fuera_punta": 680,
+            "punta": 1360,
+            "saturacion": 2040
+          }
+        },
+        {
+          "id": "avo1-p110",
+          "codigo": "P110",
+          "nombre": "Pórtico El Salto – La Pirámide",
+          "autopista": "AVO I · Américo Vespucio Oriente",
+          "sentido": "Sentido Sur – Norte",
+          "lat": -33.3952496,
+          "lng": -70.6101099,
+          "heading": 227,
+          "osmNodeId": 6876949652,
+          "distanciaKm": 1.8,
+          "duracionMin": 2,
+          "tarifas": {
+            "fuera_punta": 680,
+            "punta": 1360,
+            "saturacion": 2040
+          }
+        }
+      ]
+    },
+    {
+      "id": "nororiente-op",
+      "nombre": "Autopista Nororiente · Oriente – Poniente (Santiago → Chicureo)",
+      "nombreCorto": "Nororiente (Stgo→Chicureo)",
+      "descripcion": "Enlace Centenario · Troncal Oriente Chamisero · Ruta 5 Norte",
+      "concesionarias": "Autopista Nororiente",
+      "distanciaTotalKm": 26,
+      "duracionEstimadaMin": 21,
+      "porticos": [
+        {
+          "id": "noro-p61",
+          "codigo": "P61",
+          "nombre": "Enlace Centenario / Túnel San Cristóbal Norte",
+          "autopista": "Autopista Nororiente",
+          "sentido": "Sentido Oriente – Poniente",
+          "lat": -33.3259183,
+          "lng": -70.6242867,
+          "heading": 359,
+          "osmNodeId": 5568374798,
+          "distanciaKm": 5,
+          "duracionMin": 5,
+          "tarifas": {
+            "fuera_punta": 1450,
+            "punta": 2150,
+            "saturacion": 2150
+          }
+        },
+        {
+          "id": "noro-p64",
+          "codigo": "P64",
+          "nombre": "Pórtico Troncal Oriente / Chamisero",
+          "autopista": "Autopista Nororiente",
+          "sentido": "Sentido Oriente – Poniente",
+          "lat": -33.3113183,
+          "lng": -70.6342524,
+          "heading": 237,
+          "osmNodeId": 382079878,
+          "distanciaKm": 10.5,
+          "duracionMin": 8,
+          "tarifas": {
+            "fuera_punta": 2950,
+            "punta": 4400,
+            "saturacion": 4400
+          }
+        },
+        {
+          "id": "noro-p62",
+          "codigo": "P62",
+          "nombre": "Troncal Poniente / Enlace Ruta 5 Norte",
+          "autopista": "Autopista Nororiente",
+          "sentido": "Sentido Oriente – Poniente",
+          "lat": -33.2993811,
+          "lng": -70.6704925,
+          "heading": 269,
+          "osmNodeId": 4999156428,
+          "distanciaKm": 10.5,
+          "duracionMin": 8,
+          "tarifas": {
+            "fuera_punta": 2950,
+            "punta": 4400,
+            "saturacion": 4400
+          }
+        }
+      ]
+    },
+    {
+      "id": "nororiente-po",
+      "nombre": "Autopista Nororiente · Poniente – Oriente (Chicureo → Santiago)",
+      "nombreCorto": "Nororiente (Chicureo→Stgo)",
+      "descripcion": "Ruta 5 Norte · Troncal Oriente Chamisero · Enlace Centenario",
+      "concesionarias": "Autopista Nororiente",
+      "distanciaTotalKm": 26,
+      "duracionEstimadaMin": 21,
+      "porticos": [
+        {
+          "id": "noro-p63",
+          "codigo": "P63",
+          "nombre": "Troncal Poniente / Enlace Ruta 5 Norte",
+          "autopista": "Autopista Nororiente",
+          "sentido": "Sentido Poniente – Oriente",
+          "lat": -33.2994711,
+          "lng": -70.6704931,
+          "heading": 89,
+          "osmNodeId": 4999156427,
+          "distanciaKm": 10.5,
+          "duracionMin": 8,
+          "tarifas": {
+            "fuera_punta": 2950,
+            "punta": 4400,
+            "saturacion": 4400
+          }
+        },
+        {
+          "id": "noro-p65",
+          "codigo": "P65",
+          "nombre": "Pórtico Troncal Oriente / Chamisero",
+          "autopista": "Autopista Nororiente",
+          "sentido": "Sentido Poniente – Oriente",
+          "lat": -33.3113867,
+          "lng": -70.6341909,
+          "heading": 57,
+          "osmNodeId": 4999156848,
+          "distanciaKm": 10.5,
+          "duracionMin": 8,
+          "tarifas": {
+            "fuera_punta": 2950,
+            "punta": 4400,
+            "saturacion": 4400
+          }
+        },
+        {
+          "id": "noro-p60",
+          "codigo": "P60",
+          "nombre": "Enlace Centenario / Túnel San Cristóbal Norte",
+          "autopista": "Autopista Nororiente",
+          "sentido": "Sentido Poniente – Oriente",
+          "lat": -33.3246935,
+          "lng": -70.6248043,
+          "heading": 176,
+          "osmNodeId": 5568374819,
+          "distanciaKm": 5,
+          "duracionMin": 5,
+          "tarifas": {
+            "fuera_punta": 1450,
+            "punta": 2150,
+            "saturacion": 2150
+          }
+        }
+      ]
+    },
+    {
+      "id": "r78-op",
+      "nombre": "Ruta 78 · Oriente – Poniente (Santiago → Melipilla)",
+      "nombreCorto": "Ruta 78 (Stgo→Melipilla)",
+      "descripcion": "Vespucio · Rinconada · Padre Hurtado · Talagante · Melipilla",
+      "concesionarias": "Autopista del Sol (Ruta 78)",
+      "distanciaTotalKm": 69,
+      "duracionEstimadaMin": 56,
+      "porticos": [
+        {
+          "id": "r78-t1-op",
+          "codigo": "T1",
+          "nombre": "Pórtico Américo Vespucio",
+          "autopista": "Ruta 78 · Autopista del Sol",
+          "sentido": "Sentido Oriente – Poniente",
+          "lat": -33.4847582,
+          "lng": -70.741127,
+          "heading": 250,
+          "osmNodeId": 454636182,
+          "distanciaKm": 4.5,
+          "duracionMin": 4,
+          "tarifas": {
+            "fuera_punta": 750,
+            "punta": 1100,
+            "saturacion": 1100
+          }
+        },
+        {
+          "id": "r78-t2-op",
+          "codigo": "T2",
+          "nombre": "Pórtico Rinconada",
+          "autopista": "Ruta 78 · Autopista del Sol",
+          "sentido": "Sentido Oriente – Poniente",
+          "lat": -33.4955303,
+          "lng": -70.777166,
+          "heading": 256,
+          "osmNodeId": 12511401261,
+          "distanciaKm": 4.5,
+          "duracionMin": 4,
+          "tarifas": {
+            "fuera_punta": 750,
+            "punta": 1100,
+            "saturacion": 1100
+          }
+        },
+        {
+          "id": "r78-t3-op",
+          "codigo": "T3",
+          "nombre": "Lateral Padre Hurtado",
+          "autopista": "Ruta 78 · Autopista del Sol",
+          "sentido": "Sentido Oriente – Poniente",
+          "lat": -33.5528306,
+          "lng": -70.8139017,
+          "heading": 242,
+          "osmNodeId": 5532689550,
+          "distanciaKm": 8,
+          "duracionMin": 7,
+          "tarifas": {
+            "fuera_punta": 950,
+            "punta": 1400,
+            "saturacion": 1400
+          }
+        },
+        {
+          "id": "r78-t4-op",
+          "codigo": "T4",
+          "nombre": "Lateral Malloco / Peñaflor",
+          "autopista": "Ruta 78 · Autopista del Sol",
+          "sentido": "Sentido Oriente – Poniente",
+          "lat": -33.5878075,
+          "lng": -70.8450495,
+          "heading": 174,
+          "osmNodeId": 12511401272,
+          "distanciaKm": 8,
+          "duracionMin": 7,
+          "tarifas": {
+            "fuera_punta": 950,
+            "punta": 1400,
+            "saturacion": 1400
+          }
+        },
+        {
+          "id": "r78-t6-op",
+          "codigo": "T6",
+          "nombre": "Lateral Talagante",
+          "autopista": "Ruta 78 · Autopista del Sol",
+          "sentido": "Sentido Oriente – Poniente",
+          "lat": -33.6429011,
+          "lng": -70.8756342,
+          "heading": 212,
+          "osmNodeId": 12511401244,
+          "distanciaKm": 8,
+          "duracionMin": 7,
+          "tarifas": {
+            "fuera_punta": 950,
+            "punta": 1400,
+            "saturacion": 1400
+          }
+        },
+        {
+          "id": "r78-t7-op",
+          "codigo": "T7",
+          "nombre": "Lateral El Paico",
+          "autopista": "Ruta 78 · Autopista del Sol",
+          "sentido": "Sentido Oriente – Poniente",
+          "lat": -33.6846963,
+          "lng": -70.943213,
+          "heading": 236,
+          "osmNodeId": 12511401283,
+          "distanciaKm": 8,
+          "duracionMin": 7,
+          "tarifas": {
+            "fuera_punta": 950,
+            "punta": 1400,
+            "saturacion": 1400
+          }
+        },
+        {
+          "id": "r78-t8-op",
+          "codigo": "T8",
+          "nombre": "Peaje Troncal Melipilla / Pomaire",
+          "autopista": "Ruta 78 · Autopista del Sol",
+          "sentido": "Sentido Oriente – Poniente",
+          "lat": -33.6693012,
+          "lng": -71.1507237,
+          "heading": 266,
+          "osmNodeId": 9008699779,
+          "distanciaKm": 28,
+          "duracionMin": 20,
+          "tarifas": {
+            "fuera_punta": 2800,
+            "punta": 4200,
+            "saturacion": 4200
+          }
+        }
+      ]
+    },
+    {
+      "id": "r78-po",
+      "nombre": "Ruta 78 · Poniente – Oriente (Melipilla → Santiago)",
+      "nombreCorto": "Ruta 78 (Melipilla→Stgo)",
+      "descripcion": "Melipilla · Talagante · Padre Hurtado · Rinconada · Vespucio",
+      "concesionarias": "Autopista del Sol (Ruta 78)",
+      "distanciaTotalKm": 69,
+      "duracionEstimadaMin": 56,
+      "porticos": [
+        {
+          "id": "r78-t8-po",
+          "codigo": "T8",
+          "nombre": "Peaje Troncal Melipilla / Pomaire",
+          "autopista": "Ruta 78 · Autopista del Sol",
+          "sentido": "Sentido Poniente – Oriente",
+          "lat": -33.6694249,
+          "lng": -71.1507469,
+          "heading": 86,
+          "osmNodeId": 12511401284,
+          "distanciaKm": 28,
+          "duracionMin": 20,
+          "tarifas": {
+            "fuera_punta": 2800,
+            "punta": 4200,
+            "saturacion": 4200
+          }
+        },
+        {
+          "id": "r78-t7-po",
+          "codigo": "T7",
+          "nombre": "Lateral El Paico",
+          "autopista": "Ruta 78 · Autopista del Sol",
+          "sentido": "Sentido Poniente – Oriente",
+          "lat": -33.6848212,
+          "lng": -70.943167,
+          "heading": 56,
+          "osmNodeId": 12511401282,
+          "distanciaKm": 8,
+          "duracionMin": 7,
+          "tarifas": {
+            "fuera_punta": 950,
+            "punta": 1400,
+            "saturacion": 1400
+          }
+        },
+        {
+          "id": "r78-t6-po",
+          "codigo": "T6",
+          "nombre": "Lateral Talagante",
+          "autopista": "Ruta 78 · Autopista del Sol",
+          "sentido": "Sentido Poniente – Oriente",
+          "lat": -33.6429391,
+          "lng": -70.8754904,
+          "heading": 32,
+          "osmNodeId": 12511401245,
+          "distanciaKm": 8,
+          "duracionMin": 7,
+          "tarifas": {
+            "fuera_punta": 950,
+            "punta": 1400,
+            "saturacion": 1400
+          }
+        },
+        {
+          "id": "r78-t4-po",
+          "codigo": "T4",
+          "nombre": "Lateral Malloco / Peñaflor",
+          "autopista": "Ruta 78 · Autopista del Sol",
+          "sentido": "Sentido Poniente – Oriente",
+          "lat": -33.6012541,
+          "lng": -70.8471047,
+          "heading": 26,
+          "osmNodeId": 12511401277,
+          "distanciaKm": 8,
+          "duracionMin": 7,
+          "tarifas": {
+            "fuera_punta": 950,
+            "punta": 1400,
+            "saturacion": 1400
+          }
+        },
+        {
+          "id": "r78-t3-po",
+          "codigo": "T3",
+          "nombre": "Lateral Padre Hurtado",
+          "autopista": "Ruta 78 · Autopista del Sol",
+          "sentido": "Sentido Poniente – Oriente",
+          "lat": -33.5529192,
+          "lng": -70.8137842,
+          "heading": 62,
+          "osmNodeId": 12511401267,
+          "distanciaKm": 8,
+          "duracionMin": 7,
+          "tarifas": {
+            "fuera_punta": 950,
+            "punta": 1400,
+            "saturacion": 1400
+          }
+        },
+        {
+          "id": "r78-t2-po",
+          "codigo": "T2",
+          "nombre": "Pórtico Rinconada",
+          "autopista": "Ruta 78 · Autopista del Sol",
+          "sentido": "Sentido Poniente – Oriente",
+          "lat": -33.4956473,
+          "lng": -70.7771624,
+          "heading": 75,
+          "osmNodeId": 12511401260,
+          "distanciaKm": 4.5,
+          "duracionMin": 4,
+          "tarifas": {
+            "fuera_punta": 750,
+            "punta": 1100,
+            "saturacion": 1100
+          }
+        },
+        {
+          "id": "r78-t1-po",
+          "codigo": "T1",
+          "nombre": "Pórtico Américo Vespucio",
+          "autopista": "Ruta 78 · Autopista del Sol",
+          "sentido": "Sentido Poniente – Oriente",
+          "lat": -33.4848651,
+          "lng": -70.7410211,
+          "heading": 71,
+          "osmNodeId": 454636152,
+          "distanciaKm": 4.5,
+          "duracionMin": 4,
+          "tarifas": {
+            "fuera_punta": 750,
             "punta": 1100,
             "saturacion": 1100
           }

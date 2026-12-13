@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">TAG Control</string>
+    <string name="title_activity_main">TAG Control</string>
+    <string name="package_name">cl.tagcontrol.app</string>
+    <string name="custom_url_scheme">cl.tagcontrol.app</string>
+</resources>

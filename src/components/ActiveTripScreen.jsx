@@ -26,6 +26,10 @@ import {
   downloadGpsDebugLog,
   saveGpsDebugLog,
 } from '../utils/gpsDebugLog';
+import {
+  isNativeBackgroundTracking,
+  startLocationTracking,
+} from '../services/locationTracker';
 import PorticoIcon from './PorticoIcon';
 import PorticoNotification from './PorticoNotification';
 
@@ -355,7 +359,7 @@ export default function ActiveTripScreen({
     };
   }, [mode]);
 
-  // Real GPS mode via navigator.geolocation (hardened accuracy + segment crossing + heading filter)
+  // Real GPS mode via unified locationTracker (BackgroundGeolocation on Android / watchPosition on Web)
   useEffect(() => {
     if (mode !== 'gps') return;
 
@@ -366,21 +370,8 @@ export default function ActiveTripScreen({
     saveGpsDebugLog([]);
     setGpsLogCount(0);
 
-    if (!('geolocation' in navigator)) {
-      setGpsState({
-        status: 'error',
-        message: 'Tu navegador no soporta geolocalización GPS.',
-        coords: null,
-        accuracy: null,
-        speed: null,
-        nearestMeters: null,
-        nearestName: null,
-      });
-      return;
-    }
-
-    const watchId = navigator.geolocation.watchPosition(
-      (pos) => {
+    const stopTracking = startLocationTracking({
+      onPosition: (pos) => {
         const { latitude, longitude, accuracy, speed, heading } = pos.coords;
         const safeAccuracy =
           typeof accuracy === 'number' && Number.isFinite(accuracy)
@@ -554,26 +545,33 @@ export default function ActiveTripScreen({
         saveGpsDebugLog(gpsDebugLogRef.current);
         setGpsLogCount(gpsDebugLogRef.current.length);
       },
-      (err) => {
+      onError: (err) => {
+        if (err?.unsupported) {
+          setGpsState({
+            status: 'error',
+            message: err.message,
+            coords: null,
+            accuracy: null,
+            speed: null,
+            nearestMeters: null,
+            nearestName: null,
+          });
+          return;
+        }
         const msg =
-          err.code === 1
+          err?.code === 1
             ? 'Permiso de ubicación denegado. Habilita el GPS o usa paso manual.'
             : 'Buscando señal GPS precisa...';
         setGpsState((prev) => ({
           ...prev,
-          status: err.code === 1 ? 'error' : 'low_accuracy',
+          status: err?.code === 1 ? 'error' : 'low_accuracy',
           message: msg,
         }));
       },
-      {
-        enableHighAccuracy: true,
-        maximumAge: 0,
-        timeout: 10000,
-      }
-    );
+    });
 
     return () => {
-      navigator.geolocation.clearWatch(watchId);
+      stopTracking();
     };
   }, [mode, registerPortico, route.porticos]);
 
@@ -801,8 +799,9 @@ export default function ActiveTripScreen({
                   </p>
                 )}
                 <p className="text-[11px] text-slate-600 bg-slate-50 border border-slate-100 rounded-xl px-2.5 py-2 mt-2 leading-snug">
-                  Cálculo automático por GPS satelital (no necesitas acercar el
-                  teléfono al TAG). Mantén esta pantalla abierta durante el viaje.
+                  {isNativeBackgroundTracking()
+                    ? 'GPS nativo en segundo plano activo (no necesitas acercar el teléfono al TAG). Puedes abrir Waze/Maps o apagar la pantalla.'
+                    : 'Cálculo automático por GPS satelital (no necesitas acercar el teléfono al TAG). Mantén esta pantalla abierta durante el viaje.'}
                 </p>
               </div>
             </div>

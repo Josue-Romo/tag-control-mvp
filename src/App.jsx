@@ -13,6 +13,7 @@ import { getSavedAlertLeads, trackEvent } from './utils/analytics';
 import PhoneShell from './components/PhoneShell';
 import OnboardingModal from './components/OnboardingModal';
 import SimulationModal from './components/SimulationModal';
+import AiCopilotModal from './components/AiCopilotModal';
 import HomeScreen from './components/HomeScreen';
 import ActiveTripScreen from './components/ActiveTripScreen';
 import PorticoNotification from './components/PorticoNotification';
@@ -36,6 +37,7 @@ export default function App() {
     () => !loadUserConfig().onboardingCompleted
   );
   const [showSimulationModal, setShowSimulationModal] = useState(false);
+  const [showAiCopilotModal, setShowAiCopilotModal] = useState(false);
 
   const [selectedRouteId, setSelectedRouteId] = useState(
     porticosData.rutas[0].id
@@ -240,6 +242,14 @@ export default function App() {
           onClose={() => setShowSimulationModal(false)}
         />
       )}
+
+      {showAiCopilotModal && (
+        <AiCopilotModal
+          trips={trips}
+          config={config}
+          onClose={() => setShowAiCopilotModal(false)}
+        />
+      )}
     </>
   );
 
@@ -252,6 +262,7 @@ export default function App() {
           tripsCount={trips.length}
           onStartAutoGps={handleStartAutoGps}
           onOpenSimulationModal={() => setShowSimulationModal(true)}
+          onOpenAiCopilot={() => setShowAiCopilotModal(true)}
           onOpenSettings={() => setShowSettingsModal(true)}
           onOpenHistory={handleOpenHistory}
         />

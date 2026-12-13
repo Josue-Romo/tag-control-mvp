@@ -1,4 +1,5 @@
 import {
+  Bot,
   Car,
   ChevronRight,
   Clock,
@@ -25,6 +26,7 @@ export default function HomeScreen({
   tripsCount,
   onStartAutoGps,
   onOpenSimulationModal,
+  onOpenAiCopilot,
   onOpenSettings,
   onOpenHistory,
 }) {
@@ -230,9 +232,42 @@ export default function HomeScreen({
               mientras conduces, sin configuración manual.
             </p>
             <p className="text-[11px] font-semibold text-emerald-100/85 mt-2 text-center tabular-nums">
-              Red RM activa · {totalNetworkPorticos} pórticos en ambos sentidos
+              Red RM activa · {totalNetworkPorticos} pórticos ·{' '}
+              {porticosData.rutas.length} rutas direccionales
             </p>
           </div>
+        </section>
+
+        {/* AI COPILOT ACCESS CARD */}
+        <section className="bg-white rounded-[22px] border border-emerald-200/80 shadow-xs overflow-hidden">
+          <button
+            type="button"
+            onClick={onOpenAiCopilot}
+            className="w-full p-4 flex items-center justify-between gap-3 text-left hover:bg-emerald-50/40 active:scale-[0.995] transition cursor-pointer"
+          >
+            <div className="flex items-start gap-3 min-w-0">
+              <div className="w-9 h-9 rounded-xl bg-emerald-50 text-[#1E7E53] border border-emerald-200/70 flex items-center justify-center shrink-0 mt-0.5">
+                <Bot className="w-4.5 h-4.5" />
+              </div>
+              <div className="min-w-0">
+                <div className="flex items-center gap-1.5 flex-wrap">
+                  <h2 className="text-[13.5px] font-extrabold text-slate-900 leading-snug">
+                    Copiloto IA · Proyección y Boleta
+                  </h2>
+                  <span className="px-1.5 py-0.5 rounded-md bg-emerald-100 text-[#15803D] text-[9.5px] font-bold uppercase tracking-wide">
+                    IA
+                  </span>
+                </div>
+                <p className="text-[11.5px] text-slate-500 leading-snug mt-0.5">
+                  Proyección inteligente de cierre, ahorro en hora punta y auditoría de boleta TAG.
+                </p>
+              </div>
+            </div>
+
+            <span className="w-7 h-7 rounded-lg bg-emerald-50 text-[#1E7E53] flex items-center justify-center shrink-0">
+              <ChevronRight className="w-4 h-4" />
+            </span>
+          </button>
         </section>
 
         {/* SECONDARY DISCREET CARD: Opens Simulation Configuration Modal */}
